@@ -1,4 +1,5 @@
 ﻿using System.Collections.Concurrent;
+using JetBrains.Annotations;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -8,6 +9,7 @@ using Mmu.Mldt.ReferenceAnalyzer.Areas.References.Models;
 
 namespace Mmu.Mldt.ReferenceAnalyzer.Areas.References.Services.Implementation
 {
+    [UsedImplicitly]
     public class SolutionAnalyzer : ISolutionAnalyzer
     {
         public async Task<IReadOnlyCollection<SingleUsingReference>> AnalyzeAsync(string solutionPath)
