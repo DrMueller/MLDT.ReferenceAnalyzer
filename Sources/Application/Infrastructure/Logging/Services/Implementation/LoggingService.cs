@@ -6,7 +6,7 @@ namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Logging.Services.Implementat
     [UsedImplicitly]
     public class LoggingService : ILoggingService
     {
-        private static readonly IDictionary<LogLevel, string> _prefixMap = new Dictionary<LogLevel, string>
+        private static readonly IDictionary<LogLevel, string> PrefixMap = new Dictionary<LogLevel, string>
         {
             { LogLevel.Debug, "##vso[task.debug]" },
             { LogLevel.Info, string.Empty },
@@ -37,7 +37,7 @@ namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Logging.Services.Implementat
 
         private static void Log(LogLevel level, string message)
         {
-            var azureDevOpsPrefix = _prefixMap[level];
+            var azureDevOpsPrefix = PrefixMap[level];
             Console.WriteLine($"{azureDevOpsPrefix}{message}");
         }
     }
