@@ -1,8 +1,10 @@
+using JetBrains.Annotations;
 using System.Reflection;
 using System.Text;
 
 namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.LanguageExtensions
 {
+    [PublicAPI]
     public static class EnumerableExtensions
     {
         public static async Task<IEnumerable<TResult>> SelectAsync<TResult, TSource>(this IEnumerable<TSource> source, Func<TSource, Task<TResult>> selector)

@@ -33,7 +33,7 @@ namespace Mmu.Mldt.ReferenceAnalyzer.Areas.AnalysisOutput.Services.Implementatio
         {
             var table = new Table();
             table.AddColumn("Source");
-            var sortedUsings = usingRefs.OrderBy(u => u.SourceType.Name).ToArray();
+            var sortedUsings = usingRefs.OrderBy(u => u.SourceType.Name, StringComparer.OrdinalIgnoreCase).ToArray();
 
             foreach (var line in sortedUsings)
             {
