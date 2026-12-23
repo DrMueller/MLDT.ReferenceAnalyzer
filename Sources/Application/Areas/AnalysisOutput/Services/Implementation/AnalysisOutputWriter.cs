@@ -13,10 +13,12 @@ public class AnalysisOutputWriter : IAnalysisOutputWriter
         {
             case OutputFormat.Json:
                 await WriteJsonAsync(typeReferences);
+
                 break;
 
             case OutputFormat.Table:
                 await WriteTableAsync(typeReferences);
+
                 break;
 
             default:
@@ -28,6 +30,7 @@ public class AnalysisOutputWriter : IAnalysisOutputWriter
     {
         var json = JsonSerializer.Serialize(typeReferences, new JsonSerializerOptions { WriteIndented = true });
         Console.WriteLine(json);
+
         return Task.CompletedTask;
     }
 
@@ -37,7 +40,10 @@ public class AnalysisOutputWriter : IAnalysisOutputWriter
         table.AddColumn("Source");
         var sortedUsings = usingRefs.OrderBy(u => u.SourceType.Name, StringComparer.OrdinalIgnoreCase).ToArray();
 
-        foreach (var line in sortedUsings) table.AddRow(line.SourceType.Name);
+        foreach (var line in sortedUsings)
+        {
+            table.AddRow(line.SourceType.Name);
+        }
 
         AnsiConsole.Write(table);
 

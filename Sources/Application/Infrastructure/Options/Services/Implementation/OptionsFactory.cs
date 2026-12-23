@@ -7,37 +7,36 @@ using Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Options.Models;
 using Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Options.Services.Servants;
 using Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Outputs.Services;
 
-namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Options.Services.Implementation
+namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Options.Services.Implementation;
+
+[UsedImplicitly]
+public class OptionsFactory(
+    ILoggingService logger,
+    IOptionsMarkdownTableFactory tableFactory,
+    ITaskOutputService taskOutputService) : IOptionsFactory
 {
-    [UsedImplicitly]
-    public class OptionsFactory(
-        ILoggingService logger,
-        IOptionsMarkdownTableFactory tableFactory,
-        ITaskOutputService taskOutputService) : IOptionsFactory
+    public Maybe<ToolOptions> TryCreating(string[] args)
     {
-        public Maybe<ToolOptions> TryCreating(string[] args)
+        var result = Parser.Default.ParseArguments<ToolOptions>(args);
+
+        if (result.Errors.Any())
         {
-            var result = Parser.Default.ParseArguments<ToolOptions>(args);
+            var errorMessages = string.Join(Environment.NewLine, result.Errors.Select(f => f.ToString()));
+            logger.LogError("Could not parse options: " + errorMessages);
 
-            if (result.Errors.Any())
-            {
-                var errorMessages = string.Join(Environment.NewLine, result.Errors.Select(f => f.ToString()));
-                logger.LogError("Could not parse options: " + errorMessages);
+            taskOutputService.FailTask();
 
-                taskOutputService.FailTask();
-
-                return None.Value;
-            }
-
-            tableFactory.CreateTable();
-            LogOptions(result.Value);
-
-            return result.Value;
+            return None.Value;
         }
 
-        private void LogOptions(ToolOptions options)
-        {
-            logger.LogDebug("SolutionPath: " + options.SolutionPath);
-        }
+        tableFactory.CreateTable();
+        LogOptions(result.Value);
+
+        return result.Value;
+    }
+
+    private void LogOptions(ToolOptions options)
+    {
+        logger.LogDebug("SolutionPath: " + options.SolutionPath);
     }
 }

@@ -1,10 +1,9 @@
-namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Logging.Models
+namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Logging.Models;
+
+public enum LogLevel
 {
-    public enum LogLevel
-    {
-        Debug,
-        Info,
-        Warning,
-        Error
-    }
+    Debug,
+    Info,
+    Warning,
+    Error
 }

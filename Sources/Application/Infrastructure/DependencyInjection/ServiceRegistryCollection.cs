@@ -1,18 +1,17 @@
 using JetBrains.Annotations;
 using Lamar;
 
-namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.DependencyInjection
+namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.DependencyInjection;
+
+[UsedImplicitly]
+public class ServiceRegistryCollection : ServiceRegistry
 {
-    [UsedImplicitly]
-    public class ServiceRegistryCollection : ServiceRegistry
+    public ServiceRegistryCollection()
     {
-        public ServiceRegistryCollection()
+        Scan(scanner =>
         {
-            Scan(scanner =>
-            {
-                scanner.AssemblyContainingType<ServiceRegistryCollection>();
-                scanner.WithDefaultConventions();
-            });
-        }
+            scanner.AssemblyContainingType<ServiceRegistryCollection>();
+            scanner.WithDefaultConventions();
+        });
     }
 }

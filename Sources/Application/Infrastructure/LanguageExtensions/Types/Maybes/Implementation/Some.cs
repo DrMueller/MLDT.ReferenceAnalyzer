@@ -1,48 +1,47 @@
-namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.LanguageExtensions.Types.Maybes.Implementation
+namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.LanguageExtensions.Types.Maybes.Implementation;
+
+public class Some<T>(T content) : Maybe<T>
 {
-    public class Some<T>(T content) : Maybe<T>
+    private readonly T _content = content;
+
+    public static implicit operator T(Some<T> value)
     {
-        private readonly T _content = content;
+        return value._content;
+    }
 
-        public static implicit operator T(Some<T> value)
+    public override bool Equals(Maybe<T>? other)
+    {
+        return Equals(other as Some<T>);
+    }
+
+    public override bool Equals(T? other)
+    {
+        return ContentEquals(other);
+    }
+
+    public override int GetHashCode()
+    {
+        return _content!.GetHashCode();
+    }
+
+    private bool ContentEquals(T? other)
+    {
+        if (_content is null && other is null)
         {
-            return value._content;
+            return true;
         }
 
-        public override bool Equals(Maybe<T>? other)
+        if (_content is not null && _content.Equals(other))
         {
-            return Equals(other as Some<T>);
+            return true;
         }
 
-        public override bool Equals(T? other)
-        {
-            return ContentEquals(other);
-        }
+        return false;
+    }
 
-        public override int GetHashCode()
-        {
-            return _content!.GetHashCode();
-        }
-
-        private bool ContentEquals(T? other)
-        {
-            if (_content is null && other is null)
-            {
-                return true;
-            }
-
-            if (_content is not null && _content.Equals(other))
-            {
-                return true;
-            }
-
-            return false;
-        }
-
-        private bool Equals(Some<T>? other)
-        {
-            return other is not null &&
-                   ContentEquals(other._content);
-        }
+    private bool Equals(Some<T>? other)
+    {
+        return other is not null &&
+               ContentEquals(other._content);
     }
 }

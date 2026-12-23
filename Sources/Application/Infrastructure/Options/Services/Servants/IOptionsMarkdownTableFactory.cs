@@ -1,7 +1,6 @@
-namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Options.Services.Servants
+namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Options.Services.Servants;
+
+public interface IOptionsMarkdownTableFactory
 {
-    public interface IOptionsMarkdownTableFactory
-    {
-        void CreateTable();
-    }
+    void CreateTable();
 }

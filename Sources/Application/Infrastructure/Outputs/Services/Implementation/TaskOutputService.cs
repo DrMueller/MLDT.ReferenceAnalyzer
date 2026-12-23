@@ -1,19 +1,18 @@
-namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Outputs.Services.Implementation
+namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Outputs.Services.Implementation;
+
+public class TaskOutputService : ITaskOutputService
 {
-    public class TaskOutputService : ITaskOutputService
+    public void FailTask()
     {
-        public void FailTask()
-        {
-            Console.Error.WriteLine("##vso[task.complete result=Failed;]Task failed due to an error.");
+        Console.Error.WriteLine("##vso[task.complete result=Failed;]Task failed due to an error.");
 
-            Console.Error.Flush();
+        Console.Error.Flush();
 
-            Environment.Exit(1);
-        }
+        Environment.Exit(1);
+    }
 
-        public void SucceedTask()
-        {
-            Environment.Exit(0);
-        }
+    public void SucceedTask()
+    {
+        Environment.Exit(0);
     }
 }

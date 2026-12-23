@@ -1,9 +1,8 @@
 ﻿using Mmu.Mldt.ReferenceAnalyzer.Areas.References.Models;
 
-namespace Mmu.Mldt.ReferenceAnalyzer.Areas.References.Services
+namespace Mmu.Mldt.ReferenceAnalyzer.Areas.References.Services;
+
+public interface ISolutionAnalyzer
 {
-    public interface ISolutionAnalyzer
-    {
-        Task<IReadOnlyCollection<SingleUsingReference>> AnalyzeAsync(string solutionPath);
-    }
+    Task<IReadOnlyCollection<SingleUsingReference>> AnalyzeAsync(string solutionPath);
 }

@@ -1,11 +1,10 @@
 using JetBrains.Annotations;
 
-namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Outputs.Services
+namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Outputs.Services;
+
+[PublicAPI]
+public interface ITaskOutputService
 {
-    [PublicAPI]
-    public interface ITaskOutputService
-    {
-        void FailTask();
-        void SucceedTask();
-    }
+    void FailTask();
+    void SucceedTask();
 }

@@ -1,19 +1,18 @@
 using Lamar;
 
-namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.DependencyInjection
+namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.DependencyInjection;
+
+internal static class ContainerFactory
 {
-    internal static class ContainerFactory
+    internal static IContainer Create()
     {
-        internal static IContainer Create()
+        return new Container(cfg =>
         {
-            return new Container(cfg =>
+            cfg.Scan(scanner =>
             {
-                cfg.Scan(scanner =>
-                {
-                    scanner.AssembliesFromApplicationBaseDirectory();
-                    scanner.LookForRegistries();
-                });
+                scanner.AssembliesFromApplicationBaseDirectory();
+                scanner.LookForRegistries();
             });
-        }
+        });
     }
 }

@@ -1,8 +1,7 @@
-﻿namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Options.Models
+﻿namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.Options.Models;
+
+public enum OutputFormat
 {
-    public enum OutputFormat
-    {
-        Json,
-        Table
-    }
+    Json,
+    Table
 }

@@ -26,7 +26,10 @@ public class SolutionAnalyzer : ISolutionAnalyzer
         {
             var onlyUsedByTestsOrMediatr = await UsedOnlyByTestsOrMediatRHandlersAsync(sln, type, ct);
 
-            if (onlyUsedByTestsOrMediatr) bag.Add(new SingleUsingReference(type));
+            if (onlyUsedByTestsOrMediatr)
+            {
+                bag.Add(new SingleUsingReference(type));
+            }
         });
 
         return bag;
@@ -36,14 +39,21 @@ public class SolutionAnalyzer : ISolutionAnalyzer
     {
         var model = await doc.GetSemanticModelAsync();
         var root = await doc.GetSyntaxRootAsync();
-        if (model is null || root is null) return false;
+
+        if (model is null || root is null)
+        {
+            return false;
+        }
 
         var classDeclaration = root
             .DescendantNodesAndSelf()
             .OfType<ClassDeclarationSyntax>()
             .SingleOrDefault(f => f.Identifier.Text.EndsWith("Handler"));
 
-        if (classDeclaration is null) return false;
+        if (classDeclaration is null)
+        {
+            return false;
+        }
 
         var baseListSyntax = classDeclaration.DescendantNodes()
             .OfType<BaseListSyntax>()
@@ -68,23 +78,44 @@ public class SolutionAnalyzer : ISolutionAnalyzer
         foreach (var proj in projects)
         {
             var compilation = await proj.GetCompilationAsync();
-            if (compilation is null) continue;
+
+            if (compilation is null)
+            {
+                continue;
+            }
 
             foreach (var doc in proj.Documents)
             {
                 var root = await doc.GetSyntaxRootAsync();
-                if (root is null) continue;
+
+                if (root is null)
+                {
+                    continue;
+                }
 
                 var model = await doc.GetSemanticModelAsync();
-                if (model is null) continue;
+
+                if (model is null)
+                {
+                    continue;
+                }
 
                 foreach (var node in root.DescendantNodes().OfType<BaseTypeDeclarationSyntax>())
                 {
-                    if (model.GetDeclaredSymbol(node) is not { } symbol) continue;
+                    if (model.GetDeclaredSymbol(node) is not { } symbol)
+                    {
+                        continue;
+                    }
 
-                    if (symbol.IsImplicitlyDeclared) continue;
+                    if (symbol.IsImplicitlyDeclared)
+                    {
+                        continue;
+                    }
 
-                    if (!symbol.Name.EndsWith("Query") && !symbol.Name.EndsWith("Command")) continue;
+                    if (!symbol.Name.EndsWith("Query") && !symbol.Name.EndsWith("Command"))
+                    {
+                        continue;
+                    }
 
                     types.Add(symbol);
                 }
@@ -106,15 +137,26 @@ public class SolutionAnalyzer : ISolutionAnalyzer
         foreach (var loc in r.Locations)
         {
             var doc = solution.GetDocument(loc.Document.Id);
-            if (doc is null) continue;
 
-            if (CheckIsTestProject(doc.Project)) continue;
+            if (doc is null)
+            {
+                continue;
+            }
+
+            if (CheckIsTestProject(doc.Project))
+            {
+                continue;
+            }
 
             var isMediatrHandler = await CheckIsMediatRHandler(doc, candidate);
 
-            if (isMediatrHandler) continue;
+            if (isMediatrHandler)
+            {
+                continue;
+            }
 
             usedOnlyByTestsOrMediatr = false;
+
             break;
         }
 

@@ -1,12 +1,11 @@
-namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.LanguageExtensions.Types.Eithers.Implementation
-{
-    public class Left<TLeft, TRight>(TLeft content) : Either<TLeft, TRight>
-    {
-        private TLeft Content { get; } = content;
+namespace Mmu.Mldt.ReferenceAnalyzer.Infrastructure.LanguageExtensions.Types.Eithers.Implementation;
 
-        public static implicit operator TLeft(Left<TLeft, TRight> left)
-        {
-            return left.Content;
-        }
+public class Left<TLeft, TRight>(TLeft content) : Either<TLeft, TRight>
+{
+    private TLeft Content { get; } = content;
+
+    public static implicit operator TLeft(Left<TLeft, TRight> left)
+    {
+        return left.Content;
     }
 }
